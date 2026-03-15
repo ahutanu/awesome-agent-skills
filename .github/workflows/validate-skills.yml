@@ -1,0 +1,101 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'skills/**'
+
+jobs:
+  validate:
+    name: Validate SKILL.md files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          set -euo pipefail
+          errors=0
+
+          for skill_dir in skills/*/; do
+            skill_name=$(basename "$skill_dir")
+            skill_file="${skill_dir}SKILL.md"
+
+            # Check SKILL.md exists
+            if [[ ! -f "$skill_file" ]]; then
+              echo "::error::${skill_dir} is missing SKILL.md"
+              errors=$((errors + 1))
+              continue
+            fi
+
+            # Extract frontmatter (between first two --- lines)
+            frontmatter=$(awk '/^---$/{c++; if(c==2) exit; next} c==1' "$skill_file")
+
+            if [[ -z "$frontmatter" ]]; then
+              echo "::error::${skill_file} has no YAML frontmatter"
+              errors=$((errors + 1))
+              continue
+            fi
+
+            # Check name field exists and matches directory
+            name=$(echo "$frontmatter" | awk -F': *' '/^name:/{print $2; exit}')
+            if [[ -z "$name" ]]; then
+              echo "::error::${skill_file} is missing 'name' in frontmatter"
+              errors=$((errors + 1))
+            elif [[ "$name" != "$skill_name" ]]; then
+              echo "::error::${skill_file} name '${name}' does not match directory '${skill_name}'"
+              errors=$((errors + 1))
+            fi
+
+            # Check description field exists
+            if ! echo "$frontmatter" | grep -qE '^description:'; then
+              echo "::error::${skill_file} is missing 'description' in frontmatter"
+              errors=$((errors + 1))
+            fi
+
+            # Check body length (everything after the closing ---)
+            body_lines=$(awk '/^---$/{c++; next} c>=2' "$skill_file" | wc -l | tr -d ' ')
+            if [[ "$body_lines" -gt 500 ]]; then
+              echo "::warning::${skill_file} body is ${body_lines} lines (recommended: ≤500)"
+            fi
+
+            echo "✓ ${skill_name} (${body_lines} body lines)"
+          done
+
+          if [[ "$errors" -gt 0 ]]; then
+            echo "::error::${errors} validation error(s) found"
+            exit 1
+          fi
+
+          echo "All skills validated successfully."
+
+  test-python:
+    name: Run Python tests
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install test dependencies
+        run: pip install pytest
+
+      - name: Run tests
+        run: |
+          for test_dir in skills/*/tests/; do
+            if [[ -d "$test_dir" ]]; then
+              echo "Running tests in ${test_dir}"
+              pytest "$test_dir" -v
+            fi
+          done

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Website Branding Extractor"
+  short_description: "Extract assets and build matching static templates."
+  default_prompt: "Use $website-branding-extractor to inventory a website, pull all branding assets locally, generate reusable templates, and validate visual fidelity."
+

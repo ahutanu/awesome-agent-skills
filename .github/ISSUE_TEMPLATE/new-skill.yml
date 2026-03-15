@@ -1,0 +1,46 @@
+name: New Skill Proposal
+description: Propose a new skill to add to this collection.
+labels: ["new-skill"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Skill name
+      description: Lowercase with hyphens (e.g., `terraform-workflow`).
+      placeholder: "my-skill-name"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does this skill do?
+      description: Describe the skill's purpose and when an agent should use it.
+    validations:
+      required: true
+  - type: textarea
+    id: use-cases
+    attributes:
+      label: Use cases
+      description: List specific scenarios where this skill adds value.
+      placeholder: |
+        - When a user asks to ...
+        - When working on a project that involves ...
+    validations:
+      required: true
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Estimated complexity
+      options:
+        - "Small — single SKILL.md, no scripts"
+        - "Medium — SKILL.md + reference docs"
+        - "Large — SKILL.md + scripts + references"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Links, prior art, anything else relevant.
+    validations:
+      required: false

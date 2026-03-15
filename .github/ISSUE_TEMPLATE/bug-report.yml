@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a problem with one of the skills.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill is affected?
+      options:
+        - website-branding-extractor
+        - skill-from-cli
+        - Other / unsure
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: Which coding agent are you using? (e.g., Claude Code, Cursor, GitHub Copilot)
+      placeholder: "Claude Code"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem. Include what you expected vs. what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps to trigger the issue.
+      placeholder: |
+        1. Install with `npx skills add ahutanu/awesome-agent-skills --skill ...`
+        2. Ask the agent to ...
+        3. Observe ...
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Paste any error output or screenshots.
+      render: text
+    validations:
+      required: false
