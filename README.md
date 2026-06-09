@@ -2,7 +2,7 @@
 
 [![Validate Skills](https://github.com/ahutanu/awesome-agent-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/ahutanu/awesome-agent-skills/actions/workflows/validate-skills.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-2-green.svg)](#available-skills)
+[![Skills](https://img.shields.io/badge/skills-3-green.svg)](#available-skills)
 
 A collection of [Agent Skills](https://agentskills.io/) for AI coding agents. Each skill is a self-contained instruction set that extends what your agent can do.
 
@@ -19,6 +19,7 @@ npx skills add ahutanu/awesome-agent-skills
 ```bash
 npx skills add ahutanu/awesome-agent-skills --skill website-branding-extractor
 npx skills add ahutanu/awesome-agent-skills --skill skill-from-cli
+npx skills add ahutanu/awesome-agent-skills --skill tweetclaw-openclaw-workflows
 ```
 
 ### List available skills
@@ -71,6 +72,23 @@ Auto-generate Agent Skills from any CLI tool. Crawls the `--help` tree, research
 4. Generates a production-ready SKILL.md organized by task, not by command tree
 
 **Includes:** Reference doc covering detection patterns for all major CLI frameworks.
+
+### tweetclaw-openclaw-workflows
+
+Run TweetClaw through OpenClaw for structured X/Twitter workflows with explicit approval boundaries.
+
+**Use when:**
+- Scraping tweets, searching tweet replies, or collecting current X/Twitter evidence
+- Exporting followers, looking up users, or preparing source packets for another skill
+- Managing media, DMs, monitors, webhooks, giveaway draws, or reviewed post/reply actions through TweetClaw
+
+**What it does:**
+1. Installs and inspects the pinned TweetClaw OpenClaw plugin
+2. Keeps credentials in OpenClaw config or environment, never in chat
+3. Separates source collection from drafting, scoring, scheduling, and analytics
+4. Requires explicit confirmation before visible, paid, private, or recurring actions
+
+**Includes:** Workflow examples for tweet scraping, reply search, follower export, media, DMs, monitors, webhooks, giveaway draws, and confirmation-gated posting.
 
 ## Skill Structure
 
